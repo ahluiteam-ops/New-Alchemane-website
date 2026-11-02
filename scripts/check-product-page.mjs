@@ -238,13 +238,14 @@ try {
     // Consultation is completed on this product page before broader product discovery.
     await expect(page.locator('a[href*="topper-consultation.html"]')).toHaveCount(0);
     const mayLike = page.locator('.pd-may-like');
-    await expect(mayLike.getByRole('heading', { name: 'You May Also Like', exact: true })).toBeVisible();
+    await expect(mayLike.getByRole('heading', { name: 'New arrivals', exact: true })).toBeVisible();
+    await expect(mayLike.locator('.pd-section-intro')).toHaveCount(0);
     await expect(mayLike.locator('.pd-may-like__card')).toHaveCount(4);
     for (const card of await mayLike.locator('.pd-may-like__card').all()) {
       await expect(card).toHaveAttribute('href', /https:\/\/wa\.me\//);
       await expect(card.locator('img')).toBeVisible();
     }
-    await mayLike.screenshot({ path: `preview/product-page/you-may-also-like-${width}.png` });
+    await mayLike.screenshot({ path: `preview/product-page/new-arrivals-${width}.png` });
     const consultationForm = page.locator('#topper-consultation-form');
     await consultationForm.locator('button[type="submit"]').click();
     await expect(page.locator('#booking-errors')).toBeVisible();

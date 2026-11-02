@@ -1,13 +1,7 @@
 import '../design-tokens.css';
 import '../sections/site-footer.css';
+import { renderSiteFooter } from '../components/site-chrome-data.js';
 import './policies.css';
-
-const links = [
-  ['privacy-policy', 'Privacy Policy'],
-  ['returns-and-exchanges', 'Returns and Exchanges'],
-  ['shipping-delivery', 'Shipping and Delivery'],
-  ['terms-of-service', 'Terms of Service'],
-];
 
 // Text follows the corresponding policy pages on alchemane.com, including their
 // differing figures and timelines. Policy changes should be reviewed at source.
@@ -129,7 +123,6 @@ const policies = {
 const slug = location.pathname.split('/').filter(Boolean).at(-1);
 const policy = policies[slug];
 if (!policy) throw new Error('Unknown policy page');
-const policyLinks = links.map(([key, label]) => `<a href="/pages/${key}/"${key === slug ? ' aria-current="page"' : ''}>${label}</a>`).join('');
 document.querySelector('#app').innerHTML = `
   <a class="policy-skip" href="#policy-content">Skip to policy</a>
   <header class="policy-header" id="top"><div class="policy-header__inner">
@@ -142,12 +135,7 @@ document.querySelector('#app').innerHTML = `
     <div class="policy-layout"><div class="policy-intro"><h1>${policy.title}</h1></div>
     <div class="policy-body">${policy.content}</div></div>
   </div></main>
-  <footer class="site-footer" aria-label="Footer"><div class="footer-main">
-    <div class="footer-brand-column"><a class="footer-brand" href="/" aria-label="Alchemane home"><img class="footer-logo" src="/icons/new%20logo.svg" alt="" width="160" height="40"></a><address class="footer-address"><strong>Address</strong> – 4th floor Empressa Building, 2nd Rd, Khar, Ram Krishna Nagar, Khar West, Mumbai, Maharashtra 400052.</address></div>
-    <nav class="footer-nav-column" aria-label="Solutions"><p class="footer-title">Solutions</p><a href="/permanent-extensions.html">Permanent Extensions</a><a href="/wigs.html">Hair Wigs</a><a href="/toppers.html">Hair Toppers</a></nav>
-    <nav class="footer-nav-column" aria-label="Information"><p class="footer-title">Information</p><a href="/blogs.html">Blogs</a>${policyLinks}</nav>
-    <div class="footer-contact-column"><p class="footer-title">Contact Us</p><a class="footer-contact-link" href="tel:+919967123333"><img src="/icons/footer/call.svg" alt="" width="24" height="24"><span>+91 9967123333</span></a><a class="footer-contact-link" href="mailto:info@alchemane.com"><img src="/icons/footer/mail.svg" alt="" width="24" height="24"><span>info@alchemane.com</span></a><a class="footer-contact-link footer-community-link" href="https://chat.whatsapp.com/DsyNmbYXLsG8Pg26z1QgxW" target="_blank" rel="noopener noreferrer"><img src="/icons/footer/whatsapp.svg" alt="" width="24" height="24"><span>Join our WhatsApp community</span></a></div>
-  </div><div class="footer-bottom"><span class="footer-copyright">© ${new Date().getFullYear()} - Alchemane Hair Extensions</span><a class="footer-back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></div></footer>`;
+  ${renderSiteFooter()}`;
 
 const header = document.querySelector('.policy-header');
 const menu = document.querySelector('.policy-header__menu');

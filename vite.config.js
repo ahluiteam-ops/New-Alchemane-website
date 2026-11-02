@@ -11,6 +11,7 @@ import { renderSolutions, renderSquareSolutions } from './src/sections/solutions
 import { renderProductVideos } from './src/sections/product-videos-data.js';
 import { renderProductPage } from './src/products/render-product.js';
 import { addShopNavigation } from './src/components/shop-navigation-data.js';
+import { renderFloatingContact, renderSiteFooter } from './src/components/site-chrome-data.js';
 import { collectionIds, renderCollectionPage } from './src/collections/collection-data.js';
 
 const findBlogEntries = directory => existsSync(directory)
@@ -18,6 +19,18 @@ const findBlogEntries = directory => existsSync(directory)
   : [];
 const blogArticleInputs = Object.fromEntries(findBlogEntries('blogs').map(file => [`blog-${file.replaceAll('\\', '-').replaceAll('/', '-').replace('-index.html', '')}`, file]));
 const collectionInputs = Object.fromEntries(collectionIds.map(id => [`collection-${id}`, `collections/${id}/index.html`]));
+
+function addSiteChrome(html) {
+  const dynamicFooter = /\/src\/pages\/(?:blogs|blog-detail|policies)\.js/.test(html);
+  html = html.replace(/<footer class="site-footer"[^>]*>[\s\S]*?<\/footer>/g, () => renderSiteFooter());
+  if (!dynamicFooter && !html.includes('class="site-footer"')) {
+    html = html.replace('</body>', `${renderSiteFooter()}</body>`);
+  }
+  if (!html.includes('data-contact-widget')) {
+    html = html.replace('</body>', `${renderFloatingContact()}<script type="module" src="/src/components/site-chrome-runtime.js"></script></body>`);
+  }
+  return html;
+}
 
 export default defineConfig({
   // Shop and category pages, plus the optional hair topper consultation flow.
@@ -34,13 +47,13 @@ export default defineConfig({
         .replace('<!-- celebrity-picks -->', renderCelebrityPicks())
         .replace('<!-- flagship-store -->', renderFlagshipStore())
         .replace('<!-- square-solutions -->', renderSquareSolutions());
-      return addShopNavigation(renderReels(html.replace(/<!-- product-page:([a-z0-9-]+) -->/g, (_, handle) => renderProductPage(handle))
+      return addSiteChrome(addShopNavigation(renderReels(html.replace(/<!-- product-page:([a-z0-9-]+) -->/g, (_, handle) => renderProductPage(handle))
         .replace('<!-- homepage-sections -->', sections)
         .replace('<!-- hero-wordmark-vector -->', readFileSync(new URL('./public/assets/hero-hairline-series.svg', import.meta.url), 'utf8')
           .replace('<svg ', '<svg class="hero-wordmark-vector" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision" '))
         .replace('<!-- hair-solutions -->', renderSolutions())
         .replace('<!-- product-discovery -->', renderCatalogue())
-        .replace('<!-- extensions-sections -->', renderExtensions())));
+        .replace('<!-- extensions-sections -->', renderExtensions()))));
     } },
     handleHotUpdate({ file, server }) {
       if (file.endsWith('homepage.html')) server.ws.send({ type: 'full-reload' });

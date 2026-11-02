@@ -273,7 +273,6 @@ body.pd { margin: 0; background: var(--surface); color: var(--text); font: var(-
 .pd-related__card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .pd-may-like { border-top: 1px solid var(--border); background: var(--surface); }
 .pd-may-like .pd-section-heading { margin-bottom: 32px; }
-.pd-may-like .pd-section-intro { margin-top: 10px !important; }
 .pd-may-like__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .pd-may-like__card { display: block; min-width: 0; text-decoration: none; }
 .pd-may-like__image { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface-soft); }
@@ -453,6 +452,7 @@ body.pd { margin: 0; background: var(--surface); color: var(--text); font: var(-
   .pd-may-like__copy p { font-size: 15px; }
   .pd .site-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
   .pd-mobile-purchase { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 12px 20px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface); box-shadow: 0 -4px 24px rgb(35 41 40 / .06); }
+  .pd:has(.pd-mobile-purchase:not([hidden])) .floating-contact { bottom: calc(90px + env(safe-area-inset-bottom)); }
   .pd-mobile-purchase > a { display: block; text-decoration: none; min-width: 0; }
   .pd-mobile-purchase strong { display: block; font-size: 19px; line-height: 1.25; font-weight: 600; }
   .pd-mobile-purchase span { display: block; font-size: 11px; color: var(--text-secondary); }
