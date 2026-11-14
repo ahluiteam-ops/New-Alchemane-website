@@ -45,7 +45,7 @@ try {
     if (await specialistReasons.first().locator('h3').textContent() !== 'Precision, Not Guesswork') throw new Error('Specialist benefits are not in the approved order.');
 
     const sectionOrder = await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id || 'hero'));
-    const expectedSectionOrder = ['hero', 'difference', 'what', 'salon-comparison', 'methods', 'method-guide', 'extension-options', 'alchemane-promise', 'transformations', 'results', 'how', 'consultation-promise', 'faq', 'book'];
+    const expectedSectionOrder = ['hero', 'difference', 'what', 'salon-comparison', 'methods', 'method-guide', 'extension-options', 'alchemane-promise', 'transformations', 'results', 'how', 'consultation-promise', 'faq', 'founder-advice', 'book'];
     if (sectionOrder.join('|') !== expectedSectionOrder.join('|')) {
       throw new Error(`Permanent extension section order is incorrect: ${sectionOrder.join(' > ')}`);
     }

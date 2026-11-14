@@ -1,0 +1,74 @@
+/* Founder consultation thank-you: `founder-consultation-booked.html`.
+   Shares its base, top bar and buttons with the booking page. The one
+   signature is the booking pass: a bordered ticket with a dashed tear line. */
+
+.fbk-main { padding: clamp(36px, 6vw, 96px) 0 clamp(56px, 8vw, 120px); background: linear-gradient(var(--color-fog), #fff 360px); }
+.fbk-wrap { width: min(calc(100% - 2 * var(--page-gutter)), 1040px); margin: 0 auto; }
+
+.fbk-preview { width: fit-content; max-width: 100%; margin: 0 auto clamp(24px, 3vw, 40px); padding: 11px 16px; border: 1px dashed color-mix(in srgb, var(--color-primary) 40%, #fff); background: #fff; color: var(--color-primary); font-size: 14px; line-height: 1.45; text-align: center; }
+.fbk-preview[hidden] { display: none; }
+
+.fbk-head { display: grid; justify-items: center; text-align: center; }
+.fbk-tick { display: grid; width: 68px; height: 68px; place-items: center; border-radius: 50%; background: var(--color-primary); color: #fff; animation: fbkPop 520ms cubic-bezier(.2, .9, .25, 1.15) both; }
+.fbk-tick svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 26; stroke-dashoffset: 26; animation: fbkDraw 420ms 240ms ease-out forwards; }
+@keyframes fbkPop { from { opacity: 0; transform: scale(.6); } }
+@keyframes fbkDraw { to { stroke-dashoffset: 0; } }
+.fbk-head .fb-eyebrow { margin-top: 24px; }
+.fbk-head h1 { margin: 12px 0 0; font-family: var(--font-display); font-size: clamp(44px, 6vw, 80px); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+.fbk-lead { max-width: 48ch; margin: 20px 0 0; color: var(--color-muted); font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; text-wrap: pretty; }
+.fbk-lead strong { color: var(--color-primary); font-weight: 600; }
+
+.fbk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(36px, 5vw, 64px); align-items: start; }
+.fbk-grid:has(> :only-child) { grid-template-columns: minmax(0, 620px); justify-content: center; }
+
+/* ---- The pass ---------------------------------------------------------- */
+.fbk-pass { --pass-pad: clamp(22px, 2.6vw, 34px); --notch: 12px; position: relative; padding: var(--pass-pad); border: 1px solid var(--color-line); background: #fff; box-shadow: 0 18px 48px rgb(35 41 40 / 8%); }
+.fbk-pass[hidden] { display: none; }
+.fbk-pass__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.fbk-pass__mode { padding: 6px 12px; background: var(--color-mist); color: var(--color-primary); font-size: 13px; font-weight: 600; }
+.fbk-pass__date { margin: 24px 0 0; font-size: 18px; font-weight: 600; }
+.fbk-pass__date[hidden] { display: none; }
+.fbk-pass__date + .fbk-pass__time { margin-top: 6px; }
+.fbk-pass__time { margin: 24px 0 0; font-family: var(--font-display); font-size: clamp(48px, 5vw, 64px); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.fbk-pass__note { margin: 12px 0 0; color: var(--color-muted); font-size: 14px; }
+.fbk-facts { position: relative; margin: 26px 0 0; padding-top: 8px; border-top: 2px dashed var(--color-line); }
+/* Half-circles bitten out of the card edge, centred on the dashed tear line. */
+.fbk-facts::before, .fbk-facts::after { content: ''; position: absolute; top: calc(var(--notch) * -1 - 1px); width: calc(var(--notch) * 2); height: calc(var(--notch) * 2); border: 1px solid var(--color-line); border-radius: 50%; background: var(--color-fog); }
+.fbk-facts::before { left: calc(var(--pass-pad) * -1 - var(--notch) - 1px); clip-path: inset(0 0 0 50%); }
+.fbk-facts::after { right: calc(var(--pass-pad) * -1 - var(--notch) - 1px); clip-path: inset(0 50% 0 0); }
+.fbk-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding-block: 13px; }
+.fbk-facts > div[hidden] { display: none; }
+.fbk-facts > div + div { border-top: 1px solid var(--color-line); }
+.fbk-facts dt { flex: none; color: var(--color-muted); font-size: 14px; }
+.fbk-facts dd { min-width: 0; margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+
+/* ---- What happens next -------------------------------------------------- */
+.fbk-next h2 { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 2.6vw, 36px); font-weight: 400; letter-spacing: -.035em; }
+.fbk-next ol { position: relative; display: grid; gap: 26px; margin: 26px 0 0; padding: 0; list-style: none; }
+.fbk-next ol::before { content: ''; position: absolute; top: 16px; bottom: 16px; left: 15px; width: 1px; background: linear-gradient(var(--color-primary) 0 12%, var(--color-line) 12%); }
+.fbk-next li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; }
+.fbk-next li > span { position: relative; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--color-line); border-radius: 50%; background: #fff; }
+.fbk-next li[data-done='true'] > span { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
+.fbk-next li > span svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fbk-next h3 { margin: 0; font-family: var(--font-body); font-size: 17px; font-weight: 600; line-height: 1.3; }
+.fbk-next li p { margin: 4px 0 0; color: var(--color-muted); font-size: 16px; line-height: 1.5; }
+.fbk-tip { margin: 30px 0 0; padding: 16px 18px; background: var(--color-fog); font-size: 15px; line-height: 1.5; }
+
+/* ---- Actions ------------------------------------------------------------ */
+.fbk-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(36px, 5vw, 60px); }
+.fbk-actions .fb-primary { margin-left: 0; text-decoration: none; }
+.fbk-ghost { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; padding: 14px 24px; border: 1px solid var(--color-line); border-radius: 2px; background: #fff; font-size: 16px; font-weight: 600; text-decoration: none; transition: background var(--duration-fast); }
+.fbk-ghost:hover { background: var(--color-fog); }
+
+.fb-close { text-decoration: none; }
+
+@media (max-width: 860px) { .fbk-grid { grid-template-columns: minmax(0, 1fr); width: min(100%, 560px); margin-inline: auto; } }
+@media (max-width: 560px) {
+  .fbk-actions { flex-direction: column; align-items: stretch; }
+  .fbk-facts > div { flex-direction: column; gap: 3px; }
+  .fbk-facts dd { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fbk-tick, .fbk-tick svg { animation: none; stroke-dashoffset: 0; }
+  .fbk-ghost { transition: none; }
+}

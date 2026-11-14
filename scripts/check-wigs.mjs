@@ -57,7 +57,7 @@ try {
     }
     await hero.screenshot({ path: `preview/wigs-hero-qa/hero-${setup.width}.png` });
     const sectionOrder = await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id || 'hero'));
-    const expectedOrder = ['hero', 'journey', 'natural-hairline', 'difference', 'stories', 'wig-comparison', 'types', 'wig-guide', 'wig-options', 'alchemane-promise', 'plan', 'order', 'transformations', 'wig-expert', 'consultation-promise', 'faq', 'book'];
+    const expectedOrder = ['hero', 'journey', 'natural-hairline', 'difference', 'stories', 'wig-comparison', 'types', 'wig-guide', 'wig-options', 'alchemane-promise', 'plan', 'order', 'transformations', 'wig-expert', 'consultation-promise', 'faq', 'founder-advice', 'book'];
     if (sectionOrder.join(',') !== expectedOrder.join(',')) {
       throw new Error(`Wigs section order is incorrect: ${sectionOrder.join(', ')}.`);
     }

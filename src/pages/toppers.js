@@ -5,10 +5,14 @@ import '../components/check-icon.css';
 import '../sections/client-feature.css';
 import '../sections/consultation-meet.css';
 import '../components/consultation-submit.css';
+import '../sections/founder-advice.css';
 import { createStoryVideoViewer } from '../sections/story-video-viewer.js';
+import { initFounderBookingLinks } from '../founder/booking-links.js';
 import './permanent-extensions.css';
 import './toppers-design.css';
 import './topper-consultation.js';
+
+initFounderBookingLinks();
 
 const abort = new AbortController();
 const on = (target, type, handler, options = {}) => target.addEventListener(type, handler, { signal: abort.signal, ...options });

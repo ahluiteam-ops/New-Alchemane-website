@@ -20,6 +20,7 @@
     "check:reels": "node scripts/check-reels.mjs",
     "check:toppers": "node scripts/check-toppers-design.mjs",
     "check:topper-consultation": "node scripts/check-topper-consultation.mjs",
+    "check:founder-consultation": "node scripts/check-founder-consultation.mjs",
     "check:topper-consultation-sections": "node scripts/check-topper-consultation-sections.mjs",
     "check:permanent-videos": "node scripts/check-permanent-videos.mjs",
     "check:wigs": "node scripts/check-wigs.mjs",

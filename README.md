@@ -36,6 +36,8 @@ Run `npm.cmd run check:topper-consultation-sections` for the on-page reels,
 meeting choice and booking. Rebuild their posters from the supplied clips with
 `node scripts/prepare-topper-consultation.mjs`.
 
+A **founder consultation** teaser ("Looking for expert advice from the founder?") sits between the questions and the consultation form. It leads to a full-page, three-step booking at `/founder-consultation.html` and a thank-you at `/founder-consultation-booked.html`. Payment is a flagged preview until Razorpay endpoints are supplied. See [founder consultation](docs/founder-consultation.md); run `npm.cmd run check:founder-consultation` to check it.
+
 All consultation form submit buttons display the approved ₹299 fee inside the
 CTA, with a WhatsApp confirmation note underneath. This applies to the homepage,
 permanent extensions, wigs, toppers and the dedicated topper booking page.

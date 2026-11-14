@@ -21,6 +21,8 @@ const blogArticleInputs = Object.fromEntries(findBlogEntries('blogs').map(file =
 const collectionInputs = Object.fromEntries(collectionIds.map(id => [`collection-${id}`, `collections/${id}/index.html`]));
 
 function addSiteChrome(html) {
+  // A focused flow (the founder booking) opts out of the footer and the floating contact buttons.
+  if (html.includes('data-site-chrome="none"')) return html;
   const dynamicFooter = /\/src\/pages\/(?:blogs|blog-detail|policies)\.js/.test(html);
   html = html.replace(/<footer class="site-footer"[^>]*>[\s\S]*?<\/footer>/g, () => renderSiteFooter());
   if (!dynamicFooter && !html.includes('class="site-footer"')) {
@@ -34,7 +36,7 @@ function addSiteChrome(html) {
 
 export default defineConfig({
   // Shop and category pages, plus the optional hair topper consultation flow.
-  build: { rollupOptions: { input: { main: 'index.html', checkout: 'checkout.html', extensions: 'extensions.html', permanentExtensions: 'permanent-extensions.html', toppers: 'toppers.html', topperConsultation: 'topper-consultation.html', consultation: 'consultation.html', blogs: 'blogs.html', wigs: 'wigs.html', silkTopper: 'products/silk-hair-toppers/index.html', privacyPolicy: 'pages/privacy-policy/index.html', returnsAndExchanges: 'pages/returns-and-exchanges/index.html', shippingDelivery: 'pages/shipping-delivery/index.html', termsOfService: 'pages/terms-of-service/index.html', ...collectionInputs, ...blogArticleInputs } } },
+  build: { rollupOptions: { input: { main: 'index.html', checkout: 'checkout.html', extensions: 'extensions.html', permanentExtensions: 'permanent-extensions.html', toppers: 'toppers.html', topperConsultation: 'topper-consultation.html', consultation: 'consultation.html', founderConsultation: 'founder-consultation.html', founderConsultationBooked: 'founder-consultation-booked.html', blogs: 'blogs.html', wigs: 'wigs.html', silkTopper: 'products/silk-hair-toppers/index.html', privacyPolicy: 'pages/privacy-policy/index.html', returnsAndExchanges: 'pages/returns-and-exchanges/index.html', shippingDelivery: 'pages/shipping-delivery/index.html', termsOfService: 'pages/terms-of-service/index.html', ...collectionInputs, ...blogArticleInputs } } },
   plugins: [tailwindcss(), {
     name: 'page-sections',
     transformIndexHtml: { order: 'pre', handler(html) {

@@ -4,13 +4,17 @@ import '../sections/site-footer.css';
 import '../sections/floating-contact.css';
 import '../components/check-icon.css';
 import '../sections/client-feature.css';
+import '../sections/founder-advice.css';
 import { createStoryVideoViewer } from '../sections/story-video-viewer.js';
 import { initConsultationMeet } from '../sections/consultation-meet.js';
+import { initFounderBookingLinks } from '../founder/booking-links.js';
 // The Wigs page shares the Permanent Extensions page's layout pieces (header,
 // buttons, rails, carousel, FAQ, booking form), so it builds on that stylesheet.
 import './permanent-extensions.css';
 import './wigs.css';
 import { initFloatingContact } from '../sections/floating-contact';
+
+initFounderBookingLinks();
 
 const WHATSAPP = '919967123333';
 const abort = new AbortController();

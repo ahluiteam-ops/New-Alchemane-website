@@ -9,6 +9,7 @@ import { initHeroCloud, navigateToCollection } from './sections/hero-cloud';
 import { initQualityBanner } from './sections/quality-banner';
 import { initOfferPopup } from './sections/offer-popup';
 import { initFloatingContact } from './sections/floating-contact';
+import { initFounderBookingLinks } from './founder/booking-links.js';
 import './premium.css';
 import './design-tokens.css';
 import './sections/discovery.css';
@@ -20,6 +21,7 @@ import './sections/product-videos.css';
 import './sections/shop-concerns.css';
 import './sections/checkout-discount.css';
 import './sections/risk-free-banner.css';
+import './sections/founder-advice.css';
 import './sections/faq-tabs.css';
 import './sections/studio-visit.css';
 import './sections/hero-cloud.css';
@@ -86,6 +88,7 @@ document.addEventListener('click', event => {
   }
 }, options);
 const cleanups = [initHomepage(), initSolutions(), initCatalogue(), initTestimonials(), initHeroCloud(), initQualityBanner(), initOfferPopup(), initFloatingContact()];
+initFounderBookingLinks();
 const contact = document.querySelector('.floating-contact');
 const bestSellers = document.querySelector('.best-sellers');
 const studioBooking = document.querySelector('.studio-visit__actions');

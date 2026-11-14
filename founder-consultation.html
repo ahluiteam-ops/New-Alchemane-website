@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Book a private 45–60 minute consultation with Vinitt Dessai, founder of Alchemane. Meet online or at our Khar West studio in Mumbai.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/source-sans-3-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/source-serif-4-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <title>Book a consultation with the founder | Alchemane</title>
+</head>
+<!-- data-site-chrome="none": a focused booking page, so no site footer and no floating contact buttons over the form. -->
+<body id="top" data-site-chrome="none">
+  <a class="fb-skip" href="#main">Skip to booking</a>
+  <header class="fb-bar">
+    <div class="fb-bar__inner">
+      <a class="fb-brand" href="/" aria-label="Alchemane home"><img src="/icons/new%20logo.svg" alt="" width="160" height="40"></a>
+      <button class="fb-close" type="button" data-fb-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Close</span></button>
+    </div>
+  </header>
+
+  <main id="main" class="fb-main">
+    <div class="fb-layout" data-founder-flow>
+      <section class="fb-flow" aria-labelledby="fb-title">
+        <header class="fb-head">
+          <p class="fb-eyebrow" data-fb-step-label>Step 1 of 3</p>
+          <h1 id="fb-title" tabindex="-1">Book your private consultation.</h1>
+          <p class="fb-lede">A private 45–60 minute conversation with <strong>Vinitt Dessai</strong>, founder of Alchemane.</p>
+        </header>
+        <div class="fb-progress" aria-hidden="true"><span data-fb-progress></span><span data-fb-progress></span><span data-fb-progress></span></div>
+        <p class="fb-steptitle" data-fb-step-title aria-live="polite"></p>
+
+        <!-- Step 1: how, when -->
+        <div class="fb-step" data-fb-step="1">
+          <fieldset class="fb-group">
+            <legend>How would you like to meet?</legend>
+            <div class="fb-modes">
+              <button type="button" data-fb-mode="online" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="1.5"/><path d="m15 10 6-3v10l-6-3"/></svg>
+                <span><strong>Online</strong><small>Private video call</small></span>
+                <svg class="fb-modes__check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              </button>
+              <button type="button" data-fb-mode="studio" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                <span><strong>In person</strong><small>At our Khar West studio</small></span>
+                <svg class="fb-modes__check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="fb-when">
+            <fieldset class="fb-group fb-cal">
+              <legend>Choose a tentative date</legend>
+              <div class="fb-cal__nav">
+                <button type="button" data-fb-month="-1" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+                <p data-fb-month-title aria-live="polite"></p>
+                <button type="button" data-fb-month="1" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+              <div class="fb-cal__week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+              <div class="fb-cal__days" data-fb-days></div>
+              <p class="fb-cal__hours">Open 11 AM – 8 PM · Closed on Mondays</p>
+            </fieldset>
+            <fieldset class="fb-group fb-time">
+              <legend>Choose a tentative time</legend>
+              <p class="fb-pick" data-fb-pick>Pick a date to see the times.</p>
+              <div class="fb-slots" data-fb-slots hidden></div>
+            </fieldset>
+          </div>
+
+          <p class="fb-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><strong>These are tentative dates.</strong> One of our team will call you back and give you a final confirmation.</span></p>
+
+          <div class="fb-actions">
+            <button class="fb-primary" type="button" data-fb-next disabled>Continue <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <!-- Step 2: details -->
+        <div class="fb-step" data-fb-step="2" hidden>
+          <div class="fb-fields">
+            <div class="fb-field"><label for="fb-name">Full name</label><input id="fb-name" name="name" autocomplete="name" maxlength="80" aria-describedby="fb-name-error"><span class="fb-error" id="fb-name-error" data-fb-error="name" hidden></span></div>
+            <div class="fb-field"><label for="fb-phone">Phone number</label><input id="fb-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" maxlength="24" aria-describedby="fb-phone-error"><span class="fb-error" id="fb-phone-error" data-fb-error="phone" hidden></span></div>
+            <div class="fb-field"><label for="fb-email">Email address</label><input id="fb-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="fb-email-error"><span class="fb-error" id="fb-email-error" data-fb-error="email" hidden></span></div>
+          </div>
+          <div class="fb-actions">
+            <button class="fb-back" type="button" data-fb-back><span aria-hidden="true">←</span> Back</button>
+            <button class="fb-primary" type="button" data-fb-next>Review booking <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <!-- Step 3: review and pay -->
+        <div class="fb-step" data-fb-step="3" hidden>
+          <dl class="fb-review">
+            <div><dt>Consultation</dt><dd data-fb-review="mode"></dd></div>
+            <div><dt>Tentative date</dt><dd data-fb-review="date"></dd></div>
+            <div><dt>Tentative time</dt><dd data-fb-review="slot"></dd></div>
+            <div><dt>Consultation fee</dt><dd data-fb-review="fee"></dd></div>
+          </dl>
+          <p class="fb-notice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>This is a preferred date and time, not a confirmed appointment. One of our team will call you after payment and give you a final confirmation.</span></p>
+          <p class="fb-payment-error" data-fb-payment-error role="alert" hidden></p>
+          <div class="fb-actions">
+            <button class="fb-back" type="button" data-fb-back><span aria-hidden="true">←</span> Back</button>
+            <button class="fb-primary" type="button" data-fb-pay data-fb-pay-label></button>
+          </div>
+          <p class="fb-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8 7 10 4-2 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Payment is processed securely by Razorpay.</p>
+        </div>
+      </section>
+
+      <aside class="fb-summary" aria-label="Your booking">
+        <img src="/assets/founder.webp" alt="Vinitt Dessai, founder of Alchemane" width="1000" height="750" decoding="async">
+        <div class="fb-summary__body">
+          <p class="fb-eyebrow">Your private consultation</p>
+          <h2>Vinitt Dessai</h2>
+          <p class="fb-summary__role">Founder, Alchemane</p>
+          <dl>
+            <div><dt>Format</dt><dd data-fb-summary="mode"></dd></div>
+            <div><dt>Date</dt><dd data-fb-summary="date"></dd></div>
+            <div><dt>Time</dt><dd data-fb-summary="slot"></dd></div>
+            <div><dt>Fee</dt><dd data-fb-summary="fee"></dd></div>
+          </dl>
+          <p class="fb-summary__note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Tentative until our team calls you.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="/src/pages/founder-consultation.js"></script>
+</body>
+</html>

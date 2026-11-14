@@ -59,6 +59,13 @@ html:has(.pe) { --pe-header: 64px; scroll-behavior: smooth; scroll-padding-top: 
 .pe-transform__video { width: 100%; height: 100%; object-fit: cover; background: var(--text); }
 .pe-transform__video--desktop { display: none; }
 
+/* ---------- "Looking for expert advice from the founder?" ----------
+   founder-advice.css's band, lede and button rules are unscoped and apply
+   as-is; only its eyebrow colour and heading size are scoped to .home-rest
+   on the homepage, so this page supplies its own to match. */
+.pe .founder-advice__eyebrow { margin: 0; color: var(--color-accent-muted); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.pe .founder-advice h2 { max-width: 19ch; margin: 18px auto 0; color: var(--surface); font-size: clamp(40px, 4.6vw, 64px); line-height: 1.04; letter-spacing: -.045em; }
+
 .pe-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 2px; border: 1.5px solid transparent; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; transition: transform var(--duration-fast), background var(--duration-fast); }
 .pe-btn:active { transform: scale(.97); }
 .pe-btn--dark { background: var(--action); color: #fff; }
