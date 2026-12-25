@@ -43,6 +43,9 @@ try {
     if (await specialistReasons.count() !== 8) throw new Error('Expected eight Alchemane specialist benefits.');
     if (await page.locator('.pe-specialist__reasons .pe-specialist__check').count() !== 8) throw new Error('Every specialist benefit must keep its check icon.');
     if (await specialistReasons.first().locator('h3').textContent() !== 'Precision, Not Guesswork') throw new Error('Specialist benefits are not in the approved order.');
+    if (await page.locator('#what video').getAttribute('poster') !== '/assets/permanent/why-alchemane-poster.webp') {
+      throw new Error('The Why choose Alchemane video must use its dedicated thumbnail.');
+    }
 
     const sectionOrder = await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id || 'hero'));
     const expectedSectionOrder = ['hero', 'difference', 'what', 'salon-comparison', 'methods', 'method-guide', 'extension-options', 'alchemane-promise', 'transformations', 'results', 'how', 'consultation-promise', 'faq', 'founder-advice', 'book'];
@@ -259,9 +262,9 @@ try {
       })));
       throw new Error(`Responsive transformation video selection failed at ${setup.width}px: ${JSON.stringify(states)}.`);
     }
-    const mobileTransform = page.locator('.pe-transform__video--mobile');
-    if (await mobileTransform.getAttribute('poster') !== '/assets/client-portrait-collage-v2.webp') {
-      throw new Error('Mobile transformation video must retain the temporary previous thumbnail.');
+    const posterVariant = setup.isMobile ? 'mobile' : 'desktop';
+    if (await page.locator(shown).getAttribute('poster') !== `/assets/permanent/transformations-${posterVariant}-poster.webp`) {
+      throw new Error(`The ${posterVariant} transformation video must use its matching thumbnail.`);
     }
     if (await page.locator('#expert, #studio').count() !== 0) {
       throw new Error('Removed expert and Khar West sections are still rendered.');

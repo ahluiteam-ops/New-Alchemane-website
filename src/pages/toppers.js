@@ -69,6 +69,22 @@ on(document, 'visibilitychange', () => {
 });
 syncHero();
 
+// Load the hosted player after the visitor activates its thumbnail.
+const whyEmbed = document.querySelector('#why-alchemane .tp-video-embed');
+const whyPlay = whyEmbed.querySelector('.pe-vplay');
+on(whyPlay, 'click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const player = document.createElement('iframe');
+  player.title = 'Why choose an Alchemane hair topper';
+  player.referrerPolicy = 'origin';
+  player.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';
+  player.allowFullscreen = true;
+  player.src = whyPlay.href;
+  whyEmbed.replaceChildren(player);
+  player.focus({ preventScroll: true });
+});
+
 // Natural-hairline film starts only after a clear user action.
 const hairlineVideo = document.querySelector('.tp-hairline__video');
 const hairlinePlay = document.querySelector('.tp-hairline__play');

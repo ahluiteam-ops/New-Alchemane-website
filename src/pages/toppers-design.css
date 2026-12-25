@@ -7,7 +7,7 @@
 .tp-hero-toggle { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 14px; border: 1px solid #ffffff88 !important; border-radius: 2px; background: #fffffff0; color: var(--action); font-size: 13px !important; font-weight: 600 !important; cursor: pointer; }
 .toppers .pe-diff__slide { position: relative; }
 .tp-poster { position: relative; overflow: hidden; background: var(--surface-soft); }
-.tp-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tp-poster img, .tp-video-embed img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tp-poster--portrait { aspect-ratio: 4 / 5; }
 .tp-poster--square { aspect-ratio: 1; }
 .tp-poster--square img { object-position: center 24%; }
