@@ -39,12 +39,15 @@ function card(film, index, total) {
     </li>`;
 }
 
-// "Celebrity Picks" — seven reels, still being edited. Each entry becomes a
-// playable card the moment it gets a file: add `id` (the name of
-// /assets/celebrities/<id>.mp4 and its <id>.webp poster) and `seconds`, plus
-// `name` once the celebrity has approved being named. Until then the card is
-// an honest placeholder with no fake playback.
-const celebrityFilms = Array.from({ length: 7 }, () => ({ id: '', seconds: 0, name: '' }));
+const celebrityFilms = [
+  { id: 'sonakshi', seconds: 20 },
+  { id: 'lara-dutta', seconds: 20 },
+  { id: 'maheep-kapoor', seconds: 17 },
+  { id: 'chahatt-khanna', seconds: 22 },
+  { id: 'shilpa-shetty', seconds: 16 },
+  { id: 'neha-dhupia', seconds: 36 },
+  { id: 'larisa-bonesi', seconds: 27 },
+];
 
 // Add an id and seconds when each approved salon film and matching poster are
 // available at /assets/flagship-store/<id>.mp4 and <id>.webp.
@@ -90,9 +93,8 @@ export function renderCelebrityPicks() {
     id: 'celebrity-picks',
     title: 'Celebrity Choice',
     label: 'Celebrity films',
-    items: celebrityFilms.map((film, index) => film.id
-      ? card({ ...film, dir: 'celebrities', kind: 'celebrity film' }, index, celebrityFilms.length)
-      : pendingCard(index, celebrityFilms.length, 'Celebrity film')),
+    items: celebrityFilms.map((film, index) =>
+      card({ ...film, dir: 'celebrities', kind: 'celebrity film' }, index, celebrityFilms.length)),
   });
 }
 

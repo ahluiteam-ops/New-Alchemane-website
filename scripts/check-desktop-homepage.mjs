@@ -19,9 +19,9 @@ try {
   await expect(desktop.locator('.product-videos-intro')).toBeVisible();
   await expect(desktop.locator('#celebrity-picks')).toBeVisible();
   await expect(desktop.locator('#flagship-store')).toBeVisible();
-  await expect(desktop.locator('#celebrity-picks .voice-card--pending')).toHaveCount(7);
+  await expect(desktop.locator('#celebrity-picks .voice-card video')).toHaveCount(7);
   await expect(desktop.locator('#flagship-store .voice-card--pending')).toHaveCount(3);
-  await expect(desktop.locator('#celebrity-picks .voice-play[disabled]')).toHaveCount(7);
+  await expect(desktop.locator('#celebrity-picks .voice-play:enabled')).toHaveCount(7);
   await expect(desktop.locator('#flagship-store .voice-play[disabled]')).toHaveCount(3);
   const desktopSections = await auditHomepageSections(desktop);
   assert(desktopSections.length >= 16, 'Desktop should render the complete homepage section set');

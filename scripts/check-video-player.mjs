@@ -134,8 +134,8 @@ try {
   await expect(viewer(page)).not.toBeVisible();
   await page.locator('#voices .voice-card.is-active').scrollIntoViewIfNeeded();
   await assertCenteredPreview(page, '#voices');
-  assert.equal(await page.locator('#celebrity-picks .voice-play[disabled]').count(), 7);
-  assert.equal(await page.locator('#celebrity-picks video').count(), 0);
+  await expect(page.locator('#celebrity-picks .voice-play:enabled')).toHaveCount(7);
+  await expect(page.locator('#celebrity-picks video')).toHaveCount(7);
   await expect(page.locator('#flagship-store-title')).toHaveText('Our flagship store');
   await expect(page.locator('#flagship-store .voice-card--pending')).toHaveCount(3);
   await expect(page.locator('#flagship-store .voice-play[disabled]')).toHaveCount(3);
@@ -186,25 +186,16 @@ try {
   await reduced.locator('#voices .voice-play').first().click();
   await assertPlayingWithSound(reduced);
 
-  // The Celebrity Choice placeholder can use this same player when footage arrives.
   const celebrity = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   watch(celebrity);
-  await celebrity.route('**/?celebrity-player-fixture', async route => {
-    const response = await route.fetch();
-    const html = (await response.text()).replace(
-      /(<section[^>]*id="celebrity-picks"[\s\S]*?<ul[^>]*>)[\s\S]*?<\/li>/,
-      '$1<li class="voice-card is-active" data-voice><video playsinline preload="none" poster="/assets/testimonials/c1.webp" aria-label="Test celebrity film one"><source src="/assets/testimonials/c1.mp4" type="video/mp4"></video><button type="button" class="voice-play" aria-label="Open test celebrity film one with sound"><span class="voice-badge">Play</span></button></li><li class="voice-card" data-voice><video playsinline preload="none" poster="/assets/testimonials/c2.webp" aria-label="Test celebrity film two"><source src="/assets/testimonials/c2.mp4" type="video/mp4"></video><button type="button" class="voice-play" aria-label="Open test celebrity film two with sound"><span class="voice-badge">Play</span></button></li>',
-    );
-    await route.fulfill({ response, body: html });
-  });
-  await celebrity.goto(`${base}/?celebrity-player-fixture#celebrity-picks`, { waitUntil: 'domcontentloaded' });
+  await celebrity.goto(`${base}/#celebrity-picks`, { waitUntil: 'domcontentloaded' });
   await assertCenteredPreview(celebrity, '#celebrity-picks');
   await celebrity.locator('#celebrity-picks .voice-play:not([disabled])').first().click();
   await assertPlayingWithSound(celebrity);
   await celebrity.locator('[data-story-next]').click();
   await expect(celebrity.locator('.story-film-dialog .product-film-slide.is-active')).toHaveAttribute('data-story-index', '1');
   await assertPlayingWithSound(celebrity);
-  assert.match(await movie(celebrity).evaluate(video => video.currentSrc), /\/assets\/testimonials\/c2\.mp4$/);
+  assert.match(await movie(celebrity).evaluate(video => video.currentSrc), /\/assets\/celebrities\/lara-dutta\.mp4$/);
 
   // A future salon film uses the same autoplay preview and vertical viewer.
   const flagship = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

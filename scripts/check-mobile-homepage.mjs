@@ -55,8 +55,8 @@ try {
     await expect(page.locator('#alchemane-standard .quality-banner-picture img')).toHaveCount(1);
     await expect(page.locator('#alchemane-standard .quality-banner-list li')).toHaveCount(3);
     await expect(page.locator('#celebrity-picks-title')).toHaveText('Celebrity Choice');
-    await expect(page.locator('#celebrity-picks .voice-card--pending')).toHaveCount(7);
-    await expect(page.locator('#celebrity-picks .voice-play[disabled]')).toHaveCount(7);
+    await expect(page.locator('#celebrity-picks .voice-card video')).toHaveCount(7);
+    await expect(page.locator('#celebrity-picks .voice-play:enabled')).toHaveCount(7);
     assert(await page.locator('#celebrity-picks').evaluate(node => node.previousElementSibling.classList.contains('founder-section')), 'Celebrity Choice should follow the founder section');
     await expect(page.locator('#flagship-store-title')).toHaveText('Our flagship store');
     await expect(page.locator('#flagship-store .voice-card--pending')).toHaveCount(3);
