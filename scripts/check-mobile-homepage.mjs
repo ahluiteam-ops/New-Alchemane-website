@@ -22,7 +22,7 @@ try {
     page.on('response', response => { if (response.status() >= 400 && response.url().startsWith(base)) errors.push(`${width}: ${response.status()} ${response.url()}`); });
     await page.goto(base, { waitUntil: 'networkidle' });
     await expect(page.locator('.catalogue-card:visible')).toHaveCount(Math.min(4, products.filter(product => productBelongsToCategory(product, 'hairline-series')).length));
-    await expect(page.locator('.catalogue-card:visible h3')).toHaveText(['Hairline Toppers', '3 inch Hairline Topper', '6 inch Hairline Topper', '7-Inch Hairline Topper']);
+    await expect(page.locator('.catalogue-card:visible h3')).toHaveText(['London Hairline Topper', 'Star Hairline Topper']);
     await expect(page.locator('#collection .solutions-tab')).toHaveCount(6);
     await expect(page.locator('#collection [data-solution="hairline-series"]')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('#range-title')).toHaveText('Hairline Series');
@@ -262,7 +262,7 @@ try {
     }
     await page.evaluate(() => window.dispatchEvent(new CustomEvent('alchemane:range', { detail: { tab: 'all' } })));
     while (await page.locator('#range [data-show-more]').isVisible()) await page.locator('#range [data-show-more]').click();
-    await expect(page.locator('.catalogue-card:visible')).toHaveCount(46);
+    await expect(page.locator('.catalogue-card:visible')).toHaveCount(products.length);
     await expect(page.locator('#studio-title')).toHaveText('Want Help Choosing Your Hair Extensions?');
     await expect(page.locator('.studio-visit__online')).toHaveCount(0);
     await expect(page.locator('[data-studio-meet-option="Online"]')).toHaveAttribute('aria-pressed', 'true');

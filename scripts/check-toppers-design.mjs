@@ -22,10 +22,10 @@ try {
       page.locator('#difference-title').evaluate(element => getComputedStyle(element).fontFamily),
     ]);
     assert.equal(heroHeadingFont, sectionHeadingFont, 'Hero heading should use the same display typeface as section headings');
-    await expect(page.locator('.tp-product')).toHaveCount(11);
-    await expect(page.locator('#shop .tp-product')).toHaveCount(7);
+    await expect(page.locator('.tp-product')).toHaveCount(12);
+    await expect(page.locator('#shop .tp-product')).toHaveCount(10);
     await expect(page.locator('#shop #hairline-toppers')).toHaveCount(0);
-    await expect(page.locator('#hairline-toppers')).toHaveCount(1);
+    await expect(page.locator('#hairline-toppers')).toHaveCount(0);
     const productSectionOrder = await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id));
     assert.equal(productSectionOrder.indexOf('hairline-series'), productSectionOrder.indexOf('shop') + 1, 'Hairline series should follow the topper catalogue');
     const [shopBackground, hairlineBackground, consultationBackground] = await Promise.all([
@@ -36,7 +36,7 @@ try {
     assert.notEqual(hairlineBackground, shopBackground, 'Hairline series should use the dark Alchemane background');
     assert.equal(await page.locator('#hairline-series-title').evaluate(title => getComputedStyle(title).color), 'rgb(255, 255, 255)', 'Hairline series heading should remain legible on the dark background');
     assert.equal(consultationBackground, shopBackground, 'Consultation section should use the white surface background');
-    await expect(page.locator('#hairline-series .tp-product h3')).toHaveText(['Hairline Toppers', '3 inch Hairline Topper', '6 inch Hairline Topper', '11 inch Hairline Topper']);
+    await expect(page.locator('#hairline-series .tp-product h3')).toHaveText(['London Hairline Topper', 'Star Hairline Topper']);
     await expect(page.locator('.tp-client-reel video')).toHaveCount(9);
     await expect(page.locator('#client-stories .pe-dots')).toHaveCount(0);
     await expect(page.locator('#how .pe-dots span')).toHaveCount(3);
@@ -64,7 +64,7 @@ try {
       const positions = await page.locator('.tp-product').evaluateAll(cards => cards.slice(0, 2).map(card => card.getBoundingClientRect().x));
       assert(positions[1] > positions[0], 'Phone catalogue should show two products side by side');
       const hairlinePositions = await page.locator('#hairline-series .tp-product').evaluateAll(cards => cards.map(card => ({ x: card.getBoundingClientRect().x, y: card.getBoundingClientRect().y })));
-      assert(hairlinePositions[1].x > hairlinePositions[0].x && hairlinePositions[1].y === hairlinePositions[0].y && hairlinePositions[2].y > hairlinePositions[0].y, 'Phone hairline series should use two columns');
+      assert(hairlinePositions[1].x > hairlinePositions[0].x && hairlinePositions[1].y === hairlinePositions[0].y, 'Phone hairline series should use two columns');
       assert(await page.locator('#tp-client-track').evaluate(track => track.scrollWidth > track.clientWidth), 'Phone client films should swipe');
     }
     await expect(page.locator('#faq-tab-consultation')).toHaveAttribute('aria-selected', 'true');
@@ -79,9 +79,9 @@ try {
     await expect(page.locator('#faq-panel-consultation')).toBeVisible();
     assert.equal(await page.locator('.tp-product a[href^="https://alchemane.com/products/"]').count(), 6);
     assert.equal(await page.locator('.tp-product a[href="/products/silk-hair-toppers/"]').count(), 2);
-    assert.equal(await page.locator('.tp-product__cta').count(), 22);
-    assert.equal(await page.locator('.tp-product__cta:disabled').count(), 14);
-    assert.equal(await page.locator('.tp-product__image--placeholder').count(), 7);
+    assert.equal(await page.locator('.tp-product__cta').count(), 24);
+    assert.equal(await page.locator('.tp-product__cta:disabled').count(), 16);
+    assert.equal(await page.locator('.tp-product__image--placeholder').count(), 8);
     assert.equal(await page.locator('.tp-product__image--placeholder:not(:empty)').count(), 0);
     assert.equal(await page.locator('.tp-product__body > p:not(.tp-price)').count(), 0);
     const missingAnchors = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute('href')).filter(href => href.length > 1 && !document.getElementById(href.slice(1))));

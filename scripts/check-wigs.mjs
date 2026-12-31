@@ -118,11 +118,11 @@ try {
     }
     const wigProducts = page.locator('#wig-options');
     if (await wigProducts.getByRole('heading', { name: 'Choose your real wigs' }).count() !== 1
-      || await wigProducts.locator('.pe-product-grid > li').count() !== 4) {
-      throw new Error('The separate wig options section needs its heading and four product cards.');
+      || await wigProducts.locator('.pe-product-grid > li').count() !== 2) {
+      throw new Error('The separate wig options section needs its heading and two product cards.');
     }
     const wigProductNames = await wigProducts.locator('.pe-product-card__name').allTextContents();
-    if (wigProductNames.join(',') !== 'European Wig,Lace Wig,Skin-Top Wig,Wig with Natural Hairline') {
+    if (wigProductNames.join(',') !== 'European Wig,Mexican Full Wig') {
       throw new Error('The wig product cards are missing or out of order.');
     }
     if (await wigProducts.locator('.pe-products__help').getAttribute('href') !== '#book') {

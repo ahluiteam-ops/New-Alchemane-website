@@ -20,7 +20,8 @@
 
 .best-sellers__track {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 306px));
+  justify-content: center;
   gap: clamp(16px, 1.7vw, 28px);
 }
 

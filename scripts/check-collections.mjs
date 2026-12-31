@@ -262,7 +262,7 @@ try {
       await page.locator('[data-filter-panel] [data-clear-filters]').click();
       await expect(page.locator('.collection-product:visible')).toHaveCount(getCollection('all').products.length);
       await page.locator('#collection-sort').selectOption('best-selling');
-      await expect(page.locator('.collection-product').first()).toHaveAttribute('data-product', 'hairline-toppers');
+      await expect(page.locator('.collection-product').first()).toHaveAttribute('data-product', 'silk-hair-toppers');
     }
     if (width === 390) {
       await page.locator('.collection-product').nth(8).scrollIntoViewIfNeeded();

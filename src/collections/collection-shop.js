@@ -22,7 +22,7 @@ const typeNames = new Map([...desktopForm.querySelectorAll('[data-filter-type]')
 const collectionId = document.body.dataset.collection;
 const defaultTypes = collectionId === 'all' ? [] : collectionId === 'extensions' ? ['clip-extensions', 'permanent-extensions'] : [collectionId];
 const sameTypes = (a, b) => a.length === b.length && a.every(type => b.includes(type));
-const bestSellers = ['hairline-toppers', 'silk-hair-toppers', 'skin-topper', 'fringe-with-sides'];
+const bestSellers = ['silk-hair-toppers', 'skin-topper', 'fringe-with-sides'];
 const closeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>';
 const formatPrice = value => `₹${new Intl.NumberFormat('en-IN').format(value)}`;
 const clamp = (value, min, max) => Math.min(max, Math.max(min, Number.isFinite(Number(value)) ? Number(value) : min));

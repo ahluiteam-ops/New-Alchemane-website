@@ -191,12 +191,12 @@ try {
     await consultationOffer.screenshot({ path: `preview/product-page/consultation-offer-${width}.png` });
     await expect(page.getByText('Life with a hair topper.', { exact: true })).toHaveCount(0);
     const relatedToppers = page.locator('.pd-related');
-    await expect(relatedToppers.locator('.pd-related__card')).toHaveCount(7);
+    await expect(relatedToppers.locator('.pd-related__card')).toHaveCount(9);
     await expect(relatedToppers.locator('.pd-related__card h3')).toHaveText([
-      'Silk Toppers 5x6', 'Skin Topper 5x3', 'Skin Topper 5x6', 'Hairline Toppers', 'Rose Topper', 'Classic Clip Topper', 'Mesh Topper',
+      'Silk Toppers 5x6', 'Skin Topper 5x3', 'Skin Topper 5x6', 'London Hairline Topper', 'Rose Topper', 'Classic Clip Topper', 'Star Hairline Topper', 'Net Topper 8', 'U Topper',
     ]);
     await expect(relatedToppers.getByRole('heading', { name: 'Silk Topper 5x3', exact: true })).toHaveCount(0);
-    await expect(relatedToppers.locator('.pd-related__media.is-placeholder')).toHaveCount(4);
+    await expect(relatedToppers.locator('.pd-related__media.is-placeholder')).toHaveCount(6);
     await expect(relatedToppers.getByRole('link', { name: /Shop all toppers/ })).toHaveCount(0);
     const reviews = page.locator('#customer-reviews');
     await expect(reviews.getByRole('heading', { name: 'Customer Reviews', exact: true })).toBeVisible();

@@ -70,7 +70,7 @@ try {
 
     const methodVideos = page.locator('.pe-method__video');
     const railVideos = page.locator('.pe-vcard video');
-    if (await methodVideos.count() !== 6) throw new Error('Expected six method videos.');
+    if (await methodVideos.count() !== 5) throw new Error('Expected five method videos.');
     if (await railVideos.count() !== 18) throw new Error('Expected four consultation and fourteen client-result videos.');
     const consultationSources = await page.locator('#consult-track source').evaluateAll(sources => sources.map(source => source.getAttribute('src')));
     if (consultationSources.join(',') !== [

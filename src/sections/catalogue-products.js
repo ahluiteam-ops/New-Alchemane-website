@@ -1,6 +1,7 @@
 // Official store snapshot: 21 Sep 2026. New names: supplied client list.
 // Set image to an approved asset path when supplied; null renders a blank grey card.
-export const products = [
+// Set hidden: true to keep a product in this file but off the website.
+export const allProducts = [
   {
     "handle": "silk-hair-toppers",
     "name": "Silk Topper 5x3",
@@ -374,7 +375,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "fringe-with-skin-base",
@@ -387,7 +389,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "net-fringe-toppers",
@@ -400,7 +403,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "fringe-net-base",
@@ -413,7 +417,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "slim-fringe-net-base",
@@ -426,7 +431,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "mini-fringes",
@@ -439,7 +445,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "velcro-fringes",
@@ -452,7 +459,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "v-shape-fringes",
@@ -465,7 +473,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "fringes-filler",
@@ -478,7 +487,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "european-full-wig",
@@ -491,7 +501,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "skin-top-wig",
@@ -504,7 +515,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "lace-wig",
@@ -517,7 +529,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "feather-extension",
@@ -556,7 +569,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "hairline-toppers",
@@ -572,7 +586,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "3-inch-hairline-topper",
@@ -585,7 +600,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "6-inch-hairline-topper",
@@ -598,7 +614,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "7-inch-hairline-topper",
@@ -611,7 +628,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "11-inch-hairline-topper",
@@ -624,7 +642,8 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "7-inch-hairline",
@@ -637,12 +656,70 @@ export const products = [
     "aliases": "",
     "shades": [],
     "url": null,
-    "isNew": true
+    "isNew": true,
+    "hidden": true
   },
   {
     "handle": "11-inch-hairline",
     "name": "11-Inch Hairline",
     "category": "hairline-series",
+    "group": "unconfirmed",
+    "price": null,
+    "image": null,
+    "description": "Ask our team about this new addition",
+    "aliases": "",
+    "shades": [],
+    "url": null,
+    "isNew": true,
+    "hidden": true
+  },
+  {
+    "handle": "mesh-topper",
+    "name": "Mesh Topper",
+    "category": "toppers",
+    "group": "unconfirmed",
+    "price": null,
+    "image": null,
+    "description": "Ask our team about this new addition",
+    "aliases": "",
+    "shades": [],
+    "url": null,
+    "isNew": true,
+    "hidden": true
+  },
+  {
+    "handle": "european-wig",
+    "name": "European Wig",
+    "category": "wigs",
+    "group": "unconfirmed",
+    "price": null,
+    "image": null,
+    "description": "Ask our team about this new addition",
+    "aliases": "",
+    "shades": [],
+    "url": null,
+    "isNew": true
+  },
+  {
+    "handle": "mexican-full-wig",
+    "name": "Mexican Full Wig",
+    "category": "wigs",
+    "group": "unconfirmed",
+    "price": null,
+    "image": null,
+    "description": "Ask our team about this new addition",
+    "aliases": "",
+    "shades": [],
+    "url": null,
+    "isNew": true
+  },
+  {
+    "handle": "london-hairline-topper",
+    "name": "London Hairline Topper",
+    "category": "toppers",
+    "categories": [
+      "hairline-series"
+    ],
     "group": "unconfirmed",
     "price": null,
     "image": null,
@@ -679,8 +756,76 @@ export const products = [
     "isNew": true
   },
   {
-    "handle": "mesh-topper",
-    "name": "Mesh Topper",
+    "handle": "lace-fringe",
+    "name": "Lace Fringe",
+    "category": "fringes",
+    "group": "unconfirmed",
+    "price": null,
+    "image": null,
+    "description": "Ask our team about this new addition",
+    "aliases": "",
+    "shades": [],
+    "url": null,
+    "isNew": true
+  },
+  {
+    "handle": "diamond-topper-fringe",
+    "name": "Diamond Topper Fringe",
+    "category": "fringes",
+    "group": "unconfirmed",
+    "price": null,
+    "image": null,
+    "description": "Ask our team about this new addition",
+    "aliases": "",
+    "shades": [],
+    "url": null,
+    "isNew": true
+  },
+  {
+    "handle": "net-topper-fringe",
+    "name": "Net Topper Fringe",
+    "category": "fringes",
+    "group": "unconfirmed",
+    "price": null,
+    "image": null,
+    "description": "Ask our team about this new addition",
+    "aliases": "",
+    "shades": [],
+    "url": null,
+    "isNew": true
+  },
+  {
+    "handle": "star-hairline-topper",
+    "name": "Star Hairline Topper",
+    "category": "toppers",
+    "categories": [
+      "hairline-series"
+    ],
+    "group": "unconfirmed",
+    "price": null,
+    "image": null,
+    "description": "Ask our team about this new addition",
+    "aliases": "",
+    "shades": [],
+    "url": null,
+    "isNew": true
+  },
+  {
+    "handle": "net-topper-8",
+    "name": "Net Topper 8",
+    "category": "toppers",
+    "group": "unconfirmed",
+    "price": null,
+    "image": null,
+    "description": "Ask our team about this new addition",
+    "aliases": "",
+    "shades": [],
+    "url": null,
+    "isNew": true
+  },
+  {
+    "handle": "u-topper",
+    "name": "U Topper",
     "category": "toppers",
     "group": "unconfirmed",
     "price": null,
@@ -692,3 +837,5 @@ export const products = [
     "isNew": true
   }
 ];
+
+export const products = allProducts.filter(product => !product.hidden);

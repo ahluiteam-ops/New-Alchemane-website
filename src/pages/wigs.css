@@ -84,6 +84,7 @@
 .wg-film .wg-play { place-items: center; }
 .wg-type-card__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-tint); }
 .pe-product-card .wg-type-card__image { width: 330%; max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.wg-type-card__media--pending { display: grid; place-items: center; padding: 12px; text-align: center; font-size: 14px; }
 .wg-type-card__image--european { transform: translateX(0); }
 .wg-type-card__image--lace { transform: translateX(-33.333%); }
 .wg-type-card__image--skin-top { transform: translateX(-66.666%); }
